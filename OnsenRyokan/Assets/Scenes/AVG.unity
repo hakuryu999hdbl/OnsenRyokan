@@ -374,6 +374,7 @@ MonoBehaviour:
   skyboxes:
   - {fileID: 2100000, guid: 951f29f1bc3e489cbabc921ec460406c, type: 2}
   - {fileID: 2100000, guid: 1e2a891c95d3464ba9f579f7eb94df06, type: 2}
+  - {fileID: 2100000, guid: 32e3a6319a814df59e52eed986d98003, type: 2}
 --- !u!1 &1687937388
 GameObject:
   m_ObjectHideFlags: 0
