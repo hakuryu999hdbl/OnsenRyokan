@@ -6,6 +6,7 @@ Shader "OnsenRyokan/Panoramic Skybox"
         _Tint ("Tint Color", Color) = (0.5, 0.5, 0.5, 0.5)
         [Gamma] _Exposure ("Exposure", Range(0, 8)) = 1
         _Rotation ("Rotation", Range(0, 360)) = 0
+        _HorizonV ("Texture Horizon (bottom to top)", Range(0.25, 0.75)) = 0.5
         _SeamWidth ("Seam Blend Width (pixels per side)", Range(0, 32)) = 8
     }
 
@@ -28,6 +29,7 @@ Shader "OnsenRyokan/Panoramic Skybox"
             half4 _Tint;
             half _Exposure;
             float _Rotation;
+            float _HorizonV;
             float _SeamWidth;
 
             struct Attributes
@@ -63,6 +65,9 @@ Shader "OnsenRyokan/Panoramic Skybox"
                 float2 uv = float2(
                     0.5 - atan2(direction.z, direction.x) / (2.0 * UNITY_PI),
                     1.0 - acos(clamp(direction.y, -1.0, 1.0)) / UNITY_PI);
+
+                // Align the texture horizon with eye level while keeping both poles fixed.
+                uv.y += (_HorizonV - 0.5) * (4.0 * uv.y * (1.0 - uv.y));
 
                 // A 0/1 longitude crossing is a small step on the sphere.
                 float2 dx = ddx(uv);
